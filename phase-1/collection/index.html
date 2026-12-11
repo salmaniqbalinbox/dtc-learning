@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop all · Day 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="../shared/components.css" />
+    <link rel="stylesheet" href="collection.css" />
+  </head>
+  <body>
+    <!-- Paste the announcement bar + header from home/index.html here -->
+
+    <main>
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="container">
+          <div class="collection-header">
+            <h1 id="collection-title">Shop all skincare</h1>
+            <p>
+              Clinically proven formulas for every step of your routine.
+              Fragrance-free, vegan and made for sensitive skin.
+            </p>
+          </div>
+
+          <div class="toolbar">
+            <p>8 products</p>
+            <label class="toolbar__sort">
+              Sort by
+              <select>
+                <option>Best selling</option>
+                <option>Price, low to high</option>
+                <option>Price, high to low</option>
+              </select>
+            </label>
+          </div>
+
+          <ul class="product-grid">
+            <!-- Card 1: on sale -->
+            <li>
+              <article class="product-card">
+                <div class="product-card__media">
+                  <img
+                    class="product-card__img"
+                    src="https://placehold.co/600x600/png?text=Vitamin+C+Serum"
+                    alt="Vitamin C Serum bottle"
+                    width="600"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <img
+                    class="product-card__img product-card__img--hover"
+                    src="https://placehold.co/600x600/e8e0d5/1f1d1a/png?text=Serum+texture"
+                    alt=""
+                    width="600"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <span class="badge">Sale</span>
+                  <button class="button product-card__quick-add" type="button">
+                    Quick add
+                    <span class="visually-hidden">Vitamin C Serum</span>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__title">
+                    <a class="product-card__link" href="../pdp/index.html"
+                      >Vitamin C Serum</a
+                    >
+                  </h3>
+                  <p class="product-card__rating">
+                    <span class="stars" aria-hidden="true">★★★★★</span> 4.8
+                    (2,311)
+                  </p>
+                  <p class="price">
+                    <span class="price__sale"
+                      ><span class="visually-hidden">Sale price</span>$38</span
+                    >
+                    <s class="price__compare"
+                      ><span class="visually-hidden">Regular price</span>$48</s
+                    >
+                  </p>
+                </div>
+              </article>
+            </li>
+
+            <!-- Card 2: full price, no badge -->
+            <li>
+              <article class="product-card">
+                <div class="product-card__media">
+                  <img
+                    class="product-card__img"
+                    src="https://placehold.co/600x600/png?text=Gel+Cleanser"
+                    alt="Daily Gel Cleanser tube"
+                    width="600"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <img
+                    class="product-card__img product-card__img--hover"
+                    src="https://placehold.co/600x600/e8e0d5/1f1d1a/png?text=Cleanser+lather"
+                    alt=""
+                    width="600"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <button class="button product-card__quick-add" type="button">
+                    Quick add
+                    <span class="visually-hidden">Daily Gel Cleanser</span>
+                  </button>
+                </div>
+                <div class="product-card__body">
+                  <h3 class="product-card__title">
+                    <a class="product-card__link" href="../pdp/index.html"
+                      >Daily Gel Cleanser</a
+                    >
+                  </h3>
+                  <p class="product-card__rating">
+                    <span class="stars" aria-hidden="true">★★★★★</span> 4.7
+                    (1,082)
+                  </p>
+                  <p class="price"><span>$24</span></p>
+                </div>
+              </article>
+            </li>
+
+            <!-- Cards 3 to 8: duplicate card 1 or 2 and change the details (table below) -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Benefits, reviews and footer come after lunch -->
+    </main>
+  </body>
+</html>
+<section class="benefits" aria-labelledby="benefits-title">
+  <div class="container">
+    <h2 id="benefits-title" class="visually-hidden">Why shop with Lumen</h2>
+    <ul class="benefits__list">
+      <li class="benefit">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" />
+          <circle cx="7" cy="17" r="2" />
+          <circle cx="17" cy="17" r="2" />
+        </svg>
+        <h3>Free shipping over $50</h3>
+        <p>Orders ship within 24 hours from our US warehouse.</p>
+      </li>
+      <li class="benefit">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8 12 3 3 5-6" />
+        </svg>
+        <h3>60-day guarantee</h3>
+        <p>Love it or get a full refund, even if the bottle is empty.</p>
+      </li>
+      <li class="benefit">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15" />
+          <path d="m5 19 7-7" />
+        </svg>
+        <h3>Clean and vegan</h3>
+        <p>No fragrance, parabens or animal testing. Ever.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <h2 id="reviews-title" class="section-title">Loved by 12,400+ customers</h2>
+    <ul class="reviews__grid">
+      <li class="review-card">
+        <p class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</p>
+        <blockquote>
+          <p>
+            My dark spots faded in three weeks. I have tried every vitamin C
+            serum and this is the first that does not sting.
+          </p>
+        </blockquote>
+        <p class="review-card__author">
+          Sarah K. · <span>Verified buyer</span>
+        </p>
+      </li>
+      <li class="review-card">
+        <p class="stars" role="img" aria-label="Rated 5 out of 5">★★★★★</p>
+        <blockquote>
+          <p>Lightweight and absorbs fast.</p>
+        </blockquote>
+        <p class="review-card__author">
+          Daniel M. · <span>Verified buyer</span>
+        </p>
+      </li>
+      <li class="review-card">
+        <p class="stars" role="img" aria-label="Rated 4 out of 5">★★★★☆</p>
+        <blockquote>
+          <p>
+            Great results on my skin. Took off one star because the dropper
+            could be better, but I have already reordered twice.
+          </p>
+        </blockquote>
+        <p class="review-card__author">
+          Priya R. · <span>Verified buyer</span>
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="footer-brand">
+        <a class="logo" href="#">Lumen</a>
+        <p>
+          Clinical skincare for sensitive skin. Made in small batches in
+          California.
+        </p>
+      </div>
+      <nav class="footer-shop" aria-label="Shop">
+        <h2 class="footer-heading">Shop</h2>
+        <ul>
+          <li><a href="#">Shop all</a></li>
+          <li><a href="#">Bestsellers</a></li>
+          <li><a href="#">Bundles</a></li>
+          <li><a href="#">Gift cards</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-help" aria-label="Help">
+        <h2 class="footer-heading">Help</h2>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="footer-news">
+        <h2 class="footer-heading">Get 10% off your first order</h2>
+        <form class="newsletter" action="#">
+          <label class="visually-hidden" for="newsletter-email"
+            >Email address</label
+          >
+          <input
+            id="newsletter-email"
+            type="email"
+            placeholder="Email address"
+            autocomplete="email"
+            required
+          />
+          <button class="button" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 Lumen Skincare</p>
+      <p>Visa · Mastercard · Amex · PayPal · Shop Pay</p>
+    </div>
+  </div>
+</footer>

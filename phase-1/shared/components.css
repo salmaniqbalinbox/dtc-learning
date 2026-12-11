@@ -1,0 +1,302 @@
+/* shared/components.css
+   Reused on every page: stars, product card, reviews, footer.
+   The second value in var(--x, fallback) is used only if base.css doesn't define --x. */
+
+/* ===== Stars ===== */
+.stars {
+  color: var(--color-star, #e0a526);
+  letter-spacing: 2px;
+}
+
+/* ===== Product card ===== */
+.product-card {
+  position: relative; /* anchor for the stretched link */
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.product-card__media {
+  position: relative; /* anchor for badge, hover image, quick add */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--color-surface, #f3eee7);
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 250ms ease;
+}
+
+.product-card__img--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill, 999px);
+  background-color: var(--color-sale, #b3261e);
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.product-card__quick-add {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  z-index: 2; /* above the stretched link */
+  padding: 0.7em 1em;
+  font-size: 0.8125rem;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.product-card__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.product-card__link {
+  text-decoration: none;
+}
+
+/* Stretched link: the whole card becomes clickable */
+.product-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.product-card__link:focus-visible {
+  outline: none;
+}
+
+.product-card__link:focus-visible::after {
+  outline: 3px solid var(--color-star, #e0a526);
+  outline-offset: 4px;
+}
+
+.product-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted, #6b645c);
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.price__sale {
+  color: var(--color-sale, #b3261e);
+}
+
+.price__compare {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-muted, #6b645c);
+}
+
+/* Hover effects only for devices with a real mouse */
+@media (hover: hover) and (pointer: fine) {
+  .product-card__quick-add {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease,
+      background-color 150ms ease;
+  }
+
+  .product-card:hover .product-card__quick-add,
+  .product-card:focus-within .product-card__quick-add {
+    opacity: 1;
+    transform: none;
+  }
+
+  .product-card:hover .product-card__img--hover {
+    opacity: 1;
+  }
+}
+
+/* ===== Reviews ===== */
+.reviews {
+  padding-block: var(--space-xl, 4rem);
+}
+
+.section-title {
+  margin-bottom: var(--space-l, 2.5rem);
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-m, 1.5rem);
+  padding: 0;
+  list-style: none;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s, 1rem);
+  padding: var(--space-m, 1.5rem);
+  border: 1px solid var(--color-border, #e5ded5);
+  border-radius: var(--radius-card, 16px);
+  background-color: var(--color-surface, #f3eee7);
+}
+
+.review-card__author {
+  margin-top: auto; /* pushes the author to the bottom of every card */
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.review-card__author span {
+  font-weight: 400;
+  color: var(--color-muted, #6b645c);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  padding-block: var(--space-xl, 4rem) var(--space-m, 1.5rem);
+  background-color: var(--color-accent, #1f3d2b);
+  color: var(--color-on-accent, #ffffff);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "brand brand"
+    "shop  help"
+    "news  news";
+  gap: var(--space-l, 2.5rem) var(--space-m, 1.5rem);
+}
+
+.footer-brand {
+  grid-area: brand;
+}
+.footer-shop {
+  grid-area: shop;
+}
+.footer-help {
+  grid-area: help;
+}
+.footer-news {
+  grid-area: news;
+}
+
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-areas:
+      "brand news"
+      "shop  help";
+  }
+}
+
+@media (min-width: 1200px) {
+  .site-footer__grid {
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    grid-template-areas: "brand shop help news";
+  }
+}
+
+.footer-brand p {
+  max-width: 36ch;
+  margin-top: var(--space-s, 1rem);
+  opacity: 0.85;
+}
+
+.footer-heading {
+  margin-bottom: var(--space-s, 1rem);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.site-footer ul {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.newsletter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.newsletter input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 0.85em 1.25em;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-pill, 999px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.newsletter input::placeholder {
+  color: rgb(255 255 255 / 0.7);
+}
+
+.newsletter .button {
+  background-color: var(--color-on-accent, #ffffff);
+  color: var(--color-accent, #1f3d2b);
+}
+
+.newsletter .button:hover {
+  background-color: #efe9e1;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs, 0.5rem);
+  margin-top: var(--space-l, 2.5rem);
+  padding-top: var(--space-m, 1.5rem);
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
