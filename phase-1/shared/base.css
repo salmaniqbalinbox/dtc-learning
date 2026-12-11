@@ -1,0 +1,99 @@
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ===== Tokens (the brand's colours and spacing) ===== */
+:root {
+  --color-bg: #fbf7f2;
+  --color-surface: #ffffff;
+  --color-text: #1f1d1a;
+  --color-muted: #6b645c;
+  --color-border: rgb(0 0 0 / 0.1);
+  --color-accent: #1f3d2b;
+  --color-accent-hover: #2c5a3f;
+  --color-on-accent: #ffffff;
+  --color-star: #e0a526;
+  --color-sale: #b42318;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --container: 1200px;
+  --header-height: 64px;
+}
+
+/* ===== Base ===== */
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+a {
+  color: inherit;
+}
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-s);
+}
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-m);
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ===== Buttons ===== */
+.button {
+  display: inline-block;
+  padding: 1em 2.5em;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.button:hover {
+  background-color: var(--color-accent-hover);
+}
+:focus-visible {
+  outline: 3px solid var(--color-star);
+  outline-offset: 3px;
+}
