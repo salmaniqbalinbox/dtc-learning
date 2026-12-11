@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitamin C Serum | Lumen</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="../shared/components.css" />
+    <link rel="stylesheet" href="pdp.css" />
+    <!-- Scripts: defer = run after the HTML is ready -->
+    <script src="../header/script.js" defer></script>
+    <script src="js/pdp.js" defer></script>
+  </head>
+
+  <body>
+    <!-- 1. ANNOUNCEMENT BAR -->
+    <div class="announce">
+      HOLIDAY SALE: BUY 1 GET 1 FREE + FREE GIFTS
+      <span class="timer">Ends in <strong id="countdown">00:00:00</strong></span>
+    </div>
+
+    <!-- 2. HEADER (with burger menu) -->
+    <header class="header">
+      <div class="logo">Legacare</div>
+      <nav class="nav">
+        <a href="#">Best Sellers</a>
+        <a href="#">Track Your Order</a>
+        <a href="#">FAQ's</a>
+      </nav>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </header>
+    <nav id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#">Shop all</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">About</a>
+    </nav>
+
+    <!-- 3. MAIN PRODUCT PAGE -->
+    <main>
+      <div class="container pdp">
+        <section class="gallery" aria-label="Product images">
+          <img
+            class="gallery__main"
+            src="https://placehold.co/1000x1000/png?text=Main+image"
+            alt="Lumen Vitamin C Serum, 30 ml amber bottle with dropper"
+            width="1000"
+            height="1000"
+          />
+          <ul class="gallery__thumbs">
+            <li>
+              <button type="button" aria-current="true" aria-label="Show image 1">
+                <img src="https://placehold.co/200x200/png?text=1" alt="" width="200" height="200" />
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-label="Show image 2">
+                <img src="https://placehold.co/200x200/png?text=2" alt="" width="200" height="200" />
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-label="Show image 3">
+                <img src="https://placehold.co/200x200/png?text=3" alt="" width="200" height="200" />
+              </button>
+            </li>
+            <li>
+              <button type="button" aria-label="Show image 4">
+                <img src="https://placehold.co/200x200/png?text=4" alt="" width="200" height="200" />
+              </button>
+            </li>
+          </ul>
+          <img
+            class="gallery__extra"
+            src="https://placehold.co/1000x1000/e8e0d5/1f1d1a/png?text=Texture"
+            alt="Close-up of the serum's light, watery texture"
+            width="1000"
+            height="1000"
+            loading="lazy"
+          />
+          <img
+            class="gallery__extra"
+            src="https://placehold.co/1000x1000/e8e0d5/1f1d1a/png?text=In+use"
+            alt="Model applying three drops of serum to her cheek"
+            width="1000"
+            height="1000"
+            loading="lazy"
+          />
+        </section>
+
+        <section class="product-info" aria-labelledby="product-title">
+          <h1 id="product-title" class="product-info__title">Vitamin C Serum</h1>
+          <a class="product-info__rating" href="#reviews"
+            ><span class="stars" aria-hidden="true">★★★★★</span> 4.8 · 2,311 reviews</a
+          >
+          <p class="price product-info__price">
+            <span class="price__sale"><span class="visually-hidden">Sale price</span>$38</span>
+            <s class="price__compare"><span class="visually-hidden">Regular price</span>$48</s>
+            <span class="badge-inline">Save 20%</span>
+          </p>
+          <p class="product-info__lede">
+            15% vitamin C and ferulic acid to fade dark spots and even out tone. Fragrance-free.
+          </p>
+
+          <form class="buy-form" action="#">
+            <fieldset class="option-group">
+              <legend>Size: <strong>30 ml</strong></legend>
+              <label class="option"
+                ><input class="visually-hidden" type="radio" name="size" value="15" /><span>15 ml</span></label
+              >
+              <label class="option"
+                ><input class="visually-hidden" type="radio" name="size" value="30" checked /><span>30 ml</span></label
+              >
+              <label class="option"
+                ><input class="visually-hidden" type="radio" name="size" value="60" disabled /><span>60 ml</span></label
+              >
+            </fieldset>
+
+            <fieldset class="option-group">
+              <legend>Bottle: <strong>Amber</strong></legend>
+              <label class="swatch" style="--swatch: #b8743a"
+                ><input class="visually-hidden" type="radio" name="color" value="amber" checked /><span
+                  ><span class="visually-hidden">Amber</span></span
+                ></label
+              >
+              <label class="swatch" style="--swatch: #2f4a3a"
+                ><input class="visually-hidden" type="radio" name="color" value="green" /><span
+                  ><span class="visually-hidden">Forest green</span></span
+                ></label
+              >
+              <label class="swatch" style="--swatch: #d9d4cc"
+                ><input class="visually-hidden" type="radio" name="color" value="frost" /><span
+                  ><span class="visually-hidden">Frosted glass</span></span
+                ></label
+              >
+            </fieldset>
+
+            <div class="buy-row">
+              <div class="qty" data-qty>
+                <button type="button" class="qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>
+                <input
+                  type="number"
+                  id="qty"
+                  class="qty-input"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  max="10"
+                  inputmode="numeric"
+                  aria-label="Quantity"
+                />
+                <button type="button" class="qty-btn" data-qty-plus aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          </form>
+          <p class="buy-note">Free shipping over $50 · 60-day money-back guarantee</p>
+
+          <ul class="benefit-bullets">
+            <li>Visibly brighter skin in 14 days</li>
+            <li>Stable formula: stays potent for 12 months</li>
+            <li>Safe for sensitive skin, dermatologist tested</li>
+          </ul>
+
+          <div class="accordion" data-accordion>
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-btn-1" aria-expanded="true" aria-controls="acc-panel-1">
+                Description
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1">
+              <p>Lightweight serum with 2% hyaluronic acid for all-day hydration.</p>
+            </div>
+
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">
+                Ingredients
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
+              <p>Water, ascorbic acid (15%), ferulic acid, sodium hyaluronate, glycerin.</p>
+            </div>
+
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">
+                Shipping &amp; returns
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
+              <p>Free shipping over $50. 30-day returns.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="container">
+          <h2 id="reviews-title" class="section-title">Customer reviews</h2>
+          <div class="reviews-summary">
+            <p class="reviews-summary__score">4.8</p>
+            <div>
+              <p class="stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★</p>
+              <p>Based on 2,311 reviews</p>
+            </div>
+            <a class="button button--outline" href="#">Write a review</a>
+          </div>
+          <ul class="reviews__grid">
+            <!-- Optional: paste the 3 review cards (li.review-card) from collection/index.html -->
+          </ul>
+        </div>
+      </section>
+
+      <section class="upsell" aria-labelledby="upsell-title">
+        <div class="container">
+          <h2 id="upsell-title" class="section-title">Complete the routine</h2>
+          <ul class="upsell__grid">
+            <!-- Optional: paste 4 product cards (li > article.product-card) from collection/index.html -->
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="footer-brand">
+            <a class="logo" href="#">Lumen</a>
+            <p>Clinical skincare for sensitive skin. Made in small batches in California.</p>
+          </div>
+          <nav class="footer-shop" aria-label="Shop">
+            <h2 class="footer-heading">Shop</h2>
+            <ul>
+              <li><a href="#">Shop all</a></li>
+              <li><a href="#">Bestsellers</a></li>
+              <li><a href="#">Bundles</a></li>
+              <li><a href="#">Gift cards</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-help" aria-label="Help">
+            <h2 class="footer-heading">Help</h2>
+            <ul>
+              <li><a href="#">Contact us</a></li>
+              <li><a href="#">Shipping</a></li>
+              <li><a href="#">Returns</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </nav>
+          <div class="footer-news">
+            <h2 class="footer-heading">Get 10% off your first order</h2>
+            <form class="newsletter" action="#">
+              <label class="visually-hidden" for="newsletter-email">Email address</label>
+              <input id="newsletter-email" type="email" placeholder="Email address" autocomplete="email" required />
+              <button class="button" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>© 2026 Lumen Skincare</p>
+          <p>Visa · Mastercard · Amex · PayPal · Shop Pay</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
