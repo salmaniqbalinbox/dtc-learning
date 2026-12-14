@@ -15,7 +15,6 @@
     <script src="../header/script.js" defer></script>
     <script src="js/pdp.js" defer></script>
 
-    <script src="js/pdp.js" defer></script>
     <script src="js/variant-picker.js" defer></script>
   </head>
 
@@ -58,6 +57,7 @@
         <section class="gallery" aria-label="Product images">
           <img
             class="gallery__main"
+            id="main-img"
             src="https://placehold.co/1000x1000/png?text=Main+image"
             alt="Lumen Vitamin C Serum, 30 ml amber bottle with dropper"
             width="1000"
@@ -78,7 +78,15 @@
                 />
               </button>
             </li>
-            <li></li>
+            <li>
+              <<button type="button" aria-label="Show image 2">
+                <img
+                  src="https://placehold.co/200x200/png?text=2"
+                  alt=""
+                  width="200"
+                  height="200"
+                /></button
+              >/li>
               <button type="button" aria-label="Show image 2">
                 <img
                   src="https://placehold.co/200x200/png?text=2"
@@ -137,10 +145,12 @@
           >
           <p class="price product-info__price">
             <span class="price__sale"
-              ><span class="visually-hidden">Sale price</span>$38</span
+              ><span class="visually-hidden">Sale price</span
+              ><span id="price">$38</span></span
             >
             <s class="price__compare"
-              ><span class="visually-hidden">Regular price</span>$48</s
+              ><span class="visually-hidden">Regular price</span
+              ><span id="compare-price">$48</span></s
             >
             <span class="badge-inline">Save 20%</span>
           </p>
@@ -152,12 +162,22 @@
           <form class="buy-form" action="#">
             <fieldset class="option-group">
               <legend>Size</legend>
-                <div class="sizes">
-                    <button type="button" class="option-btn active" data-size="15 ml">15 ml</button>
-                    <button type="button" class="option-btn" data-size="30 ml">30 ml</button>
-                    <button type="button" class="option-btn" data-size="60 ml">60 ml</button>
-  </div>
-</fieldset>
+              <div class="sizes">
+                <button
+                  type="button"
+                  class="option-btn active"
+                  data-size="15 ml"
+                >
+                  15 ml
+                </button>
+                <button type="button" class="option-btn" data-size="30 ml">
+                  30 ml
+                </button>
+                <button type="button" class="option-btn" data-size="60 ml">
+                  60 ml
+                </button>
+              </div>
+            </fieldset>
 
             <fieldset class="option-group">
               <legend>Bottle: <strong>Amber</strong></legend>
@@ -220,6 +240,10 @@
                   aria-label="Increase quantity"
                 >
                   +
+                </button>
+
+                <button type="submit" class="button" id="atc">
+                  Add to cart
                 </button>
               </div>
             </div>

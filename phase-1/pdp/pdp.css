@@ -456,3 +456,26 @@ body.menu-open {
     display: none;
   }
 }
+.sizes {
+  display: flex;
+  gap: 8px;
+}
+.option-btn {
+  min-width: 64px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.option-btn.active {
+  background: #1f1d1a;
+  color: #fff;
+  border-color: #1f1d1a;
+}
+#atc:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
