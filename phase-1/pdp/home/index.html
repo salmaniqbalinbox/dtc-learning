@@ -1,0 +1,193 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home · Day 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <div class="announcement" role="region" aria-label="Announcement">
+      <div class="container">
+        <p>Free shipping over $50 · <a href="#">Shop now</a></p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="header-start">
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+
+        <a class="logo" href="#">Lumen</a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
+            <li><a href="#">Shop all</a></li>
+            <li><a href="#">Bestsellers</a></li>
+            <li><a href="#">Bundles</a></li>
+            <li><a href="#">Our story</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-icons">
+          <a class="icon-link" href="#" aria-label="Search">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </a>
+          <a class="icon-link icon-link--account" href="#" aria-label="Account">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+          </a>
+          <a class="icon-link" href="#" aria-label="Cart, 2 items">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 7h12l1 14H5L6 7z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+            <span class="cart-count" aria-hidden="true">2</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <p class="hero__eyebrow">New · Vitamin C serum</p>
+            <h1 id="hero-title" class="hero__title">
+              Brighter skin in 14 days, or your money back
+            </h1>
+            <p class="hero__subtitle">
+              A daily serum with 15% vitamin C and ferulic acid. Fragrance-free
+              and made for sensitive skin.
+            </p>
+            <p class="hero__rating">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span>4.8 out of 5 · 12,400+ reviews</span>
+            </p>
+            <a class="button hero__cta" href="#shop">Shop the serum</a>
+            <ul class="hero__perks">
+              <li>Free shipping over $50</li>
+              <li>60-day money-back guarantee</li>
+            </ul>
+          </div>
+          <div class="hero__media">
+            <img
+              src="https://placehold.co/800x1000/png?text=Product+image"
+              alt="Bottle of Lumen vitamin C serum on a stone surface"
+              width="800"
+              height="1000"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="press" aria-label="As seen in">
+        <div class="container">
+          <p class="press__label">As seen in</p>
+          <ul class="press__logos">
+            <li>
+              <img
+                src="https://placehold.co/240x80/png?text=Press+1"
+                alt="Press 1"
+                width="240"
+                height="80"
+              />
+            </li>
+            <li>
+              <img
+                src="https://placehold.co/240x80/png?text=Press+2"
+                alt="Press 2"
+                width="240"
+                height="80"
+              />
+            </li>
+            <li>
+              <img
+                src="https://placehold.co/240x80/png?text=Press+3"
+                alt="Press 3"
+                width="240"
+                height="80"
+              />
+            </li>
+            <li>
+              <img
+                src="https://placehold.co/240x80/png?text=Press+4"
+                alt="Press 4"
+                width="240"
+                height="80"
+              />
+            </li>
+            <li>
+              <img
+                src="https://placehold.co/240x80/png?text=Press+5"
+                alt="Press 5"
+                width="240"
+                height="80"
+              />
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

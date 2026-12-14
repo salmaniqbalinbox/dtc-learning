@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitamin C Serum | Lumen</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="../shared/components.css" />
+    <link rel="stylesheet" href="pdp.css" />
+    <!-- Scripts: defer = run after the HTML is ready -->
+    <script src="../header/script.js" defer></script>
+    <!-- Order matters: gallery + sticky bar must listen BEFORE variant-picker fires its first event -->
+    <script src="js/pdp.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+    <script src="js/sticky-atc.js" defer></script>
+    <script src="js/variant-picker.js" defer></script>
+  </head>
+
+  <body>
+    <!-- 1. ANNOUNCEMENT BAR -->
+    <div class="announce">
+      HOLIDAY SALE: BUY 1 GET 1 FREE + FREE GIFTS
+      <span class="timer">Ends in <strong id="countdown">00:00:00</strong></span>
+    </div>
+
+    <!-- 2. HEADER (with burger menu) -->
+    <header class="header">
+      <div class="logo">Legacare</div>
+      <nav class="nav">
+        <a href="#">Best Sellers</a>
+        <a href="#">Track Your Order</a>
+        <a href="#">FAQ's</a>
+      </nav>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </header>
+    <nav id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#">Shop all</a>
+      <a href="#">Bestsellers</a>
+      <a href="#">About</a>
+    </nav>
+
+    <!-- 3. MAIN PRODUCT PAGE -->
+    <main>
+      <div class="container pdp">
+        <!-- GALLERY (Day 8): gallery.js builds the thumbnails and dots from these slides -->
+        <div class="gallery" data-gallery>
+          <div class="gallery-viewport">
+            <ul class="gallery-track" aria-label="Product images">
+              <li class="gallery-slide" data-image="img/15-amber.jpg"><img src="img/15-amber.jpg" alt="Vitamin C Serum 15ml, Amber" width="800" height="800" /></li>
+              <li class="gallery-slide" data-image="img/15-green.jpg"><img src="img/15-green.jpg" alt="Vitamin C Serum 15ml, Forest green" width="800" height="800" loading="lazy" /></li>
+              <li class="gallery-slide" data-image="img/15-frost.jpg"><img src="img/15-frost.jpg" alt="Vitamin C Serum 15ml, Frosted glass" width="800" height="800" loading="lazy" /></li>
+              <li class="gallery-slide" data-image="img/30-amber.jpg"><img src="img/30-amber.jpg" alt="Vitamin C Serum 30ml, Amber" width="800" height="800" loading="lazy" /></li>
+              <li class="gallery-slide" data-image="img/30-green.jpg"><img src="img/30-green.jpg" alt="Vitamin C Serum 30ml, Forest green" width="800" height="800" loading="lazy" /></li>
+              <li class="gallery-slide" data-image="img/30-frost.jpg"><img src="img/30-frost.jpg" alt="Vitamin C Serum 30ml, Frosted glass" width="800" height="800" loading="lazy" /></li>
+              <li class="gallery-slide" data-image="img/60-amber.jpg"><img src="img/60-amber.jpg" alt="Vitamin C Serum 60ml, Amber" width="800" height="800" loading="lazy" /></li>
+              <li class="gallery-slide" data-image="img/60-green.jpg"><img src="img/60-green.jpg" alt="Vitamin C Serum 60ml, Forest green" width="800" height="800" loading="lazy" /></li>
+              <li class="gallery-slide" data-image="img/lifestyle.jpg"><img src="img/lifestyle.jpg" alt="Vitamin C Serum on a bathroom shelf" width="800" height="800" loading="lazy" /></li>
+            </ul>
+            <button type="button" class="gallery-arrow prev" aria-label="Previous image">‹</button>
+            <button type="button" class="gallery-arrow next" aria-label="Next image">›</button>
+          </div>
+          <div class="gallery-dots" aria-hidden="true"></div>
+          <div class="gallery-thumbs"></div>
+        </div>
+
+        <section class="product-info" aria-labelledby="product-title">
+          <h1 id="product-title" class="product-info__title">Vitamin C Serum</h1>
+          <a class="product-info__rating" href="#reviews"
+            ><span class="stars" aria-hidden="true">★★★★★</span> 4.8 · 2,311 reviews</a
+          >
+          <p class="price product-info__price">
+            <span class="price__sale"><span class="visually-hidden">Sale price</span><span id="price">$24.00</span></span>
+            <s class="price__compare"><span class="visually-hidden">Regular price</span><span id="compare-price">$30.00</span></s>
+            <span class="badge-inline">Save 20%</span>
+          </p>
+          <p class="product-info__lede">
+            15% vitamin C and ferulic acid to fade dark spots and even out tone. Fragrance-free.
+          </p>
+
+          <form class="buy-form" action="#">
+            <!-- Variant options: JS reads data-option + data-value -->
+            <fieldset class="variant-option">
+              <legend>Size: <strong data-selected-label="size"></strong></legend>
+              <button type="button" class="option-btn" data-option="size" data-value="15ml">15 ml</button>
+              <button type="button" class="option-btn" data-option="size" data-value="30ml">30 ml</button>
+              <button type="button" class="option-btn" data-option="size" data-value="60ml">60 ml</button>
+            </fieldset>
+
+            <fieldset class="variant-option">
+              <legend>Bottle: <strong data-selected-label="colour"></strong></legend>
+              <button type="button" class="swatch-btn" data-option="colour" data-value="Amber" aria-label="Amber" style="--swatch: #b8743a"></button>
+              <button type="button" class="swatch-btn" data-option="colour" data-value="Forest green" aria-label="Forest green" style="--swatch: #2f4a3a"></button>
+              <button type="button" class="swatch-btn" data-option="colour" data-value="Frosted glass" aria-label="Frosted glass" style="--swatch: #d9d4cc"></button>
+            </fieldset>
+
+            <p id="stock-msg" class="stock-msg" aria-live="polite"></p>
+
+            <div class="buy-row">
+              <div class="qty" data-qty>
+                <button type="button" class="qty-btn" data-qty-minus aria-label="Decrease quantity">−</button>
+                <input
+                  type="number"
+                  id="qty"
+                  class="qty-input"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  max="10"
+                  inputmode="numeric"
+                  aria-label="Quantity"
+                />
+                <button type="button" class="qty-btn" data-qty-plus aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="button" id="atc">Add to cart</button>
+            </div>
+          </form>
+          <p class="buy-note">Free shipping over $50 · 60-day money-back guarantee</p>
+
+          <ul class="benefit-bullets">
+            <li>Visibly brighter skin in 14 days</li>
+            <li>Stable formula: stays potent for 12 months</li>
+            <li>Safe for sensitive skin, dermatologist tested</li>
+          </ul>
+
+          <div class="accordion" data-accordion>
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-btn-1" aria-expanded="true" aria-controls="acc-panel-1">
+                Description
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1">
+              <p>Lightweight serum with 2% hyaluronic acid for all-day hydration.</p>
+            </div>
+
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">
+                Ingredients
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
+              <p>Water, ascorbic acid (15%), ferulic acid, sodium hyaluronate, glycerin.</p>
+            </div>
+
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">
+                Shipping &amp; returns
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
+              <p>Free shipping over $50. 30-day returns.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="container">
+          <h2 id="reviews-title" class="section-title">Customer reviews</h2>
+          <div class="reviews-summary">
+            <p class="reviews-summary__score">4.8</p>
+            <div>
+              <p class="stars" role="img" aria-label="Rated 4.8 out of 5">★★★★★</p>
+              <p>Based on 2,311 reviews</p>
+            </div>
+            <a class="button button--outline" href="#">Write a review</a>
+          </div>
+          <ul class="reviews__grid">
+            <!-- Optional: paste the 3 review cards (li.review-card) from collection/index.html -->
+          </ul>
+        </div>
+      </section>
+
+      <section class="upsell" aria-labelledby="upsell-title">
+        <div class="container">
+          <h2 id="upsell-title" class="section-title">Complete the routine</h2>
+          <ul class="upsell__grid">
+            <!-- Optional: paste 4 product cards (li > article.product-card) from collection/index.html -->
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="footer-brand">
+            <a class="logo" href="#">Lumen</a>
+            <p>Clinical skincare for sensitive skin. Made in small batches in California.</p>
+          </div>
+          <nav class="footer-shop" aria-label="Shop">
+            <h2 class="footer-heading">Shop</h2>
+            <ul>
+              <li><a href="#">Shop all</a></li>
+              <li><a href="#">Bestsellers</a></li>
+              <li><a href="#">Bundles</a></li>
+              <li><a href="#">Gift cards</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-help" aria-label="Help">
+            <h2 class="footer-heading">Help</h2>
+            <ul>
+              <li><a href="#">Contact us</a></li>
+              <li><a href="#">Shipping</a></li>
+              <li><a href="#">Returns</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </nav>
+          <div class="footer-news">
+            <h2 class="footer-heading">Get 10% off your first order</h2>
+            <form class="newsletter" action="#">
+              <label class="visually-hidden" for="newsletter-email">Email address</label>
+              <input id="newsletter-email" type="email" placeholder="Email address" autocomplete="email" required />
+              <button class="button" type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p>© 2026 Lumen Skincare</p>
+          <p>Visa · Mastercard · Amex · PayPal · Shop Pay</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- STICKY ADD TO CART (Day 8): phones only, slides up after you scroll past the main button -->
+    <div class="sticky-atc" id="sticky-atc">
+      <div class="sticky-atc-info">
+        <span class="sticky-atc-title">Vitamin C Serum</span>
+        <span class="sticky-atc-variant" data-sticky-variant></span>
+      </div>
+      <span class="sticky-atc-price" data-sticky-price></span>
+      <button type="button" class="sticky-atc-btn" data-sticky-btn>Add to cart</button>
+    </div>
+  </body>
+</html>
