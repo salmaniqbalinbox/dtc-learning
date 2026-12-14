@@ -14,7 +14,6 @@
     <!-- Scripts: defer = run after the HTML is ready -->
     <script src="../header/script.js" defer></script>
     <script src="js/pdp.js" defer></script>
-
     <script src="js/variant-picker.js" defer></script>
   </head>
 
@@ -58,8 +57,8 @@
           <img
             class="gallery__main"
             id="main-img"
-            src="https://placehold.co/1000x1000/png?text=Main+image"
-            alt="Lumen Vitamin C Serum, 30 ml amber bottle with dropper"
+            src="img/15-amber.jpg"
+            alt="Vitamin C Serum, 15ml, Amber"
             width="1000"
             height="1000"
           />
@@ -79,14 +78,6 @@
               </button>
             </li>
             <li>
-              <<button type="button" aria-label="Show image 2">
-                <img
-                  src="https://placehold.co/200x200/png?text=2"
-                  alt=""
-                  width="200"
-                  height="200"
-                /></button
-              >/li>
               <button type="button" aria-label="Show image 2">
                 <img
                   src="https://placehold.co/200x200/png?text=2"
@@ -146,11 +137,11 @@
           <p class="price product-info__price">
             <span class="price__sale"
               ><span class="visually-hidden">Sale price</span
-              ><span id="price">$38</span></span
+              ><span id="price">$24.00</span></span
             >
             <s class="price__compare"
               ><span class="visually-hidden">Regular price</span
-              ><span id="compare-price">$48</span></s
+              ><span id="compare-price">$30.00</span></s
             >
             <span class="badge-inline">Save 20%</span>
           </p>
@@ -160,57 +151,68 @@
           </p>
 
           <form class="buy-form" action="#">
-            <fieldset class="option-group">
-              <legend>Size</legend>
-              <div class="sizes">
-                <button
-                  type="button"
-                  class="option-btn active"
-                  data-size="15 ml"
-                >
-                  15 ml
-                </button>
-                <button type="button" class="option-btn" data-size="30 ml">
-                  30 ml
-                </button>
-                <button type="button" class="option-btn" data-size="60 ml">
-                  60 ml
-                </button>
-              </div>
+            <!-- Variant options: JS reads data-option + data-value -->
+            <fieldset class="variant-option">
+              <legend>
+                Size: <strong data-selected-label="size"></strong>
+              </legend>
+              <button
+                type="button"
+                class="option-btn"
+                data-option="size"
+                data-value="15ml"
+              >
+                15 ml
+              </button>
+              <button
+                type="button"
+                class="option-btn"
+                data-option="size"
+                data-value="30ml"
+              >
+                30 ml
+              </button>
+              <button
+                type="button"
+                class="option-btn"
+                data-option="size"
+                data-value="60ml"
+              >
+                60 ml
+              </button>
             </fieldset>
 
-            <fieldset class="option-group">
-              <legend>Bottle: <strong>Amber</strong></legend>
-              <label class="swatch" style="--swatch: #b8743a"
-                ><input
-                  class="visually-hidden"
-                  type="radio"
-                  name="color"
-                  value="amber"
-                  checked
-                /><span><span class="visually-hidden">Amber</span></span></label
-              >
-              <label class="swatch" style="--swatch: #2f4a3a"
-                ><input
-                  class="visually-hidden"
-                  type="radio"
-                  name="color"
-                  value="green"
-                /><span
-                  ><span class="visually-hidden">Forest green</span></span
-                ></label
-              >
-              <label class="swatch" style="--swatch: #d9d4cc"
-                ><input
-                  class="visually-hidden"
-                  type="radio"
-                  name="color"
-                  value="frost"
-                /><span
-                  ><span class="visually-hidden">Frosted glass</span></span
-                ></label
-              >
+            <fieldset class="variant-option">
+              <legend>
+                Bottle: <strong data-selected-label="colour"></strong>
+              </legend>
+              <button
+                type="button"
+                class="swatch-btn"
+                data-option="colour"
+                data-value="Amber"
+                aria-label="Amber"
+                style="--swatch: #b8743a"
+              ></button>
+              <button
+                type="button"
+                class="swatch-btn"
+                data-option="colour"
+                data-value="Forest green"
+                aria-label="Forest green"
+                style="--swatch: #2f4a3a"
+              ></button>
+              <button
+                type="button"
+                class="swatch-btn"
+                data-option="colour"
+                data-value="Frosted glass"
+                aria-label="Frosted glass"
+                style="--swatch: #d9d4cc"
+              ></button>
             </fieldset>
+
+            <p id="stock-msg" class="stock-msg" aria-live="polite"></p>
 
             <div class="buy-row">
               <div class="qty" data-qty>
@@ -241,11 +243,8 @@
                 >
                   +
                 </button>
-
-                <button type="submit" class="button" id="atc">
-                  Add to cart
-                </button>
               </div>
+              <button type="button" class="button" id="atc">Add to cart</button>
             </div>
           </form>
           <p class="buy-note">
