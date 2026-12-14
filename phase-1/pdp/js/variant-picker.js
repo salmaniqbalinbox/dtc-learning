@@ -35,7 +35,8 @@ const product = {
       colour: "Amber",
       price: 38,
       compareAt: 48,
-      image: "img/30-amber.jpg",
+      //image: "img/30-amber.jpg",
+      image: "img/nope.jpg",
       available: true,
     },
     {
@@ -83,10 +84,18 @@ const state = { size: "15ml", colour: "Amber" }; // what the customer has picked
 const priceEl = document.querySelector("#price");
 const compareEl = document.querySelector("#compare-price");
 const mainImg = document.querySelector("#main-img");
+const FALLBACK_IMAGE = "img/15-amber.jpg";
+mainImg.addEventListener("error", () => {
+  if (!mainImg.src.endsWith(FALLBACK_IMAGE)) mainImg.src = FALLBACK_IMAGE; // swap in a safe image
+});
 const atc = document.querySelector("#atc");
 const optionButtons = document.querySelectorAll("[data-option]");
 
-const formatPrice = (amount) => `$${Number(amount).toFixed(2)}`;
+//const formatPrice = (amount) => `$${Number(amount).toFixed(2)}`;
+const formatPrice = (amount) => {
+  const n = Number(amount);
+  return Number.isFinite(n) ? `$${n.toFixed(2)}` : "Price unavailable";
+};
 
 const findVariant = (size, colour) =>
   product.variants.find((v) => v.size === size && v.colour === colour);
@@ -123,6 +132,7 @@ function renderOptions() {
 function render() {
   renderOptions();
   const variant = getSelectedVariant();
+  mainImg.src = variant.image || FALLBACK_IMAGE;
 
   if (!variant) {
     priceEl.textContent = "Unavailable";
@@ -145,6 +155,24 @@ function render() {
   const url = new URL(location);
   url.searchParams.set("variant", variant.id);
   history.replaceState(null, "", url);
+
+  const stockMsg = document.querySelector("#stock-msg");
+
+  let stockRequest = 0;
+
+  function checkStock(variant) {
+    const thisRequest = ++stockRequest; // ticket number for this click
+    stockMsg.textContent = "Checking stock…";
+    const delay = 200 + Math.random() * 1000;
+    setTimeout(() => {
+      if (thisRequest !== stockRequest) return; // a newer click happened, so ignore this old answer
+      stockMsg.textContent = variant.available
+        ? `${variant.size} / ${variant.colour}: in stock`
+        : "Sold out";
+    }, delay);
+  }
+
+  checkStock(variant);
 
   document.dispatchEvent(
     new CustomEvent("variant:change", { detail: variant }),
