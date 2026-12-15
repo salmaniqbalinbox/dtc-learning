@@ -25,7 +25,7 @@ if (bar && mainAtc) {
   document.addEventListener('variant:change', (event) => {
     const v = event.detail;
     stickyVariant.textContent = `${v.size} / ${v.colour}`;
-    stickyPrice.textContent = `$${Number(v.price).toFixed(2)}`;
+    stickyPrice.textContent = formatPrice(v.unitPrice); // includes the subscribe discount
     stickyBtn.disabled = !v.available;
     stickyBtn.textContent = v.available ? 'Add to cart' : 'Sold out';
   });

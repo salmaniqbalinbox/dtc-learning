@@ -401,3 +401,13 @@
   top: 1.5rem; /* required: where it sticks, measured from the viewport top */
   align-self: start; /* required in a grid or flex row (see below) */
 }
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-m);
+  cursor: pointer;
+}
+.badge--sold-out {
+  background-color: #555;
+}

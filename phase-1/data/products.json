@@ -1,0 +1,10 @@
+[
+  { "id": 1, "title": "Vitamin C Serum", "price": 38, "compareAt": 48, "image": "img/product-1.jpg", "available": true, "url": "../pdp/index.html?variant=104" },
+  { "id": 2, "title": "Night Cream", "price": 45, "compareAt": null, "image": "img/product-2.jpg", "available": false, "url": "../pdp/index.html" },
+  { "id": 3, "title": "Gentle Cleanser", "price": 22, "compareAt": null, "image": "img/product-3.jpg", "available": true, "url": "../pdp/index.html" },
+  { "id": 4, "title": "Hydrating Serum", "price": 34, "compareAt": 42, "image": "img/product-4.jpg", "available": true, "url": "../pdp/index.html" },
+  { "id": 5, "title": "Lip Balm Duo", "price": 12, "compareAt": null, "image": "img/product-5.jpg", "available": true, "url": "../pdp/index.html" },
+  { "id": 6, "title": "SPF 50 Fluid", "price": 27, "compareAt": null, "image": "img/product-6.jpg", "available": true, "url": "../pdp/index.html" },
+  { "id": 7, "title": "Eye Gel", "price": 31, "compareAt": 38, "image": "img/product-7.jpg", "available": false, "url": "../pdp/index.html" },
+  { "id": 8, "title": "Starter Kit", "price": 59, "compareAt": 75, "image": "img/product-8.jpg", "available": true, "url": "../pdp/index.html" }
+]

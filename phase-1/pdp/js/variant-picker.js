@@ -1,44 +1,16 @@
 // =========================================================
-// variant-picker.js : size + colour selector (Day 7)
+// variant-picker.js : size + colour + subscribe & save
 // Pattern: state -> getSelectedVariant() -> render()
-// Images are handled by gallery.js (it listens for variant:change)
+// Data (product, formatPrice, SUBSCRIBE_DISCOUNT) comes from product-data.js
 // =========================================================
-
-// ---------- Data (in Week 3, Shopify hands you this) ----------
-const product = {
-  title: 'Vitamin C Serum',
-  variants: [
-    { id: 101, size: '15ml', colour: 'Amber',         price: 24, compareAt: 30,   image: 'img/15-amber.jpg', available: true },
-    { id: 102, size: '15ml', colour: 'Forest green',  price: 26, compareAt: null, image: 'img/15-green.jpg', available: true },
-    { id: 103, size: '15ml', colour: 'Frosted glass', price: 26, compareAt: null, image: 'img/15-frost.jpg', available: true },
-    { id: 104, size: '30ml', colour: 'Amber',         price: 38, compareAt: 48,   image: 'img/30-amber.jpg', available: true },
-    { id: 105, size: '30ml', colour: 'Forest green',  price: 40, compareAt: null, image: 'img/30-green.jpg', available: false },
-    { id: 106, size: '30ml', colour: 'Frosted glass', price: 40, compareAt: null, image: 'img/30-frost.jpg', available: true },
-    { id: 107, size: '60ml', colour: 'Amber',         price: 64, compareAt: 80,   image: 'img/60-amber.jpg', available: false },
-    { id: 108, size: '60ml', colour: 'Forest green',  price: 66, compareAt: null, image: 'img/60-green.jpg', available: true },
-  ],
-};
-// There is no 60ml / Frosted glass. That combination is impossible.
-
-// Data check (Break 2): warns in the Console if a variant is missing something
-product.variants.forEach((v) => {
-  if (!v.id || !v.size || !v.colour || v.price == null) {
-    console.warn('Variant with missing data:', v);
-  }
-});
-
-const state = { size: '15ml', colour: 'Amber' }; // what the customer has picked
+const state = { size: '15ml', colour: 'Amber', subscribe: false }; // what the customer picked
 
 const priceEl = document.querySelector('#price');
 const compareEl = document.querySelector('#compare-price');
 const atc = document.querySelector('#atc');
+const onceEl = document.querySelector('[data-price-once]');
+const subEl = document.querySelector('[data-price-sub]');
 const optionButtons = document.querySelectorAll('[data-option]');
-
-// Break 2 fix: never show "$NaN"
-const formatPrice = (amount) => {
-  const n = Number(amount);
-  return Number.isFinite(n) ? `$${n.toFixed(2)}` : 'Price unavailable';
-};
 
 const findVariant = (size, colour) =>
   product.variants.find((v) => v.size === size && v.colour === colour);
@@ -55,12 +27,10 @@ function renderOptions() {
     btn.setAttribute('aria-pressed', String(selected));
 
     if (option === 'colour') {
-      // Colours depend on the chosen size
       const match = findVariant(state.size, value);
       btn.disabled = !match; // impossible combination
       btn.classList.toggle('sold-out', Boolean(match) && !match.available);
     } else {
-      // A size is sold out only if every colour of it is sold out
       const ofSize = product.variants.filter((v) => v.size === value);
       btn.classList.toggle('sold-out', ofSize.every((v) => !v.available));
     }
@@ -71,17 +41,17 @@ function renderOptions() {
   });
 }
 
-// ---------- Fake stock check (Break 3: race condition fixed) ----------
+// ---------- Fake stock check (race condition fixed with a ticket number) ----------
 const stockMsg = document.querySelector('#stock-msg');
 let stockRequest = 0;
 
 function checkStock(variant) {
   if (!stockMsg) return;
-  const thisRequest = ++stockRequest; // ticket number for this click
+  const thisRequest = ++stockRequest;
   stockMsg.textContent = 'Checking stock…';
-  const delay = 200 + Math.random() * 1000; // fake network: 0.2 to 1.2 seconds
+  const delay = 200 + Math.random() * 1000;
   setTimeout(() => {
-    if (thisRequest !== stockRequest) return; // a newer click happened, ignore this old answer
+    if (thisRequest !== stockRequest) return; // an older answer: ignore it
     stockMsg.textContent = variant.available ? `${variant.size} / ${variant.colour}: in stock` : 'Sold out';
   }, delay);
 }
@@ -99,7 +69,13 @@ function render() {
     return;
   }
 
-  priceEl.textContent = formatPrice(variant.price);
+  // Prices: one-time vs subscribe & save
+  const subPrice = variant.price * (1 - SUBSCRIBE_DISCOUNT);
+  const unitPrice = state.subscribe ? subPrice : variant.price;
+  priceEl.textContent = formatPrice(unitPrice);
+  if (onceEl) onceEl.textContent = formatPrice(variant.price);
+  if (subEl) subEl.textContent = formatPrice(subPrice);
+
   compareEl.hidden = !variant.compareAt;
   if (variant.compareAt) compareEl.textContent = formatPrice(variant.compareAt);
 
@@ -112,14 +88,17 @@ function render() {
 
   checkStock(variant);
 
-  // Tell other scripts (gallery, sticky bar) which variant is selected
-  document.dispatchEvent(new CustomEvent('variant:change', { detail: variant }));
+  // Broadcast: gallery, sticky bar and cart all listen for this
+  document.dispatchEvent(new CustomEvent('variant:change', {
+    detail: { ...variant, unitPrice, subscribe: state.subscribe }, // spread: copy variant + add 2 fields
+  }));
 }
 
+// ---------- Listeners ----------
 optionButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     const { option, value } = btn.dataset;
-    state[option] = value; // 1. update the choice
+    state[option] = value;
 
     // Picked 60ml while Frosted glass was selected? Switch to a colour that exists.
     if (!getSelectedVariant()) {
@@ -128,8 +107,23 @@ optionButtons.forEach((btn) => {
         product.variants.find((v) => v.size === state.size);
       if (fallback) state.colour = fallback.colour;
     }
-    render(); // 2. redraw everything
+    render();
   });
 });
+
+document.querySelectorAll('input[name="purchase"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    state.subscribe = radio.value === 'subscribe';
+    render();
+  });
+});
+
+// ---------- Preselect from the URL (?variant=104) ----------
+const requestedId = Number(new URLSearchParams(location.search).get('variant'));
+const requested = product.variants.find((v) => v.id === requestedId);
+if (requested) {
+  state.size = requested.size;
+  state.colour = requested.colour;
+}
 
 render(); // draw the correct state on page load

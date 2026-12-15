@@ -13,10 +13,12 @@
     <link rel="stylesheet" href="pdp.css" />
     <!-- Scripts: defer = run after the HTML is ready -->
     <script src="../header/script.js" defer></script>
-    <!-- Order matters: gallery + sticky bar must listen BEFORE variant-picker fires its first event -->
+    <!-- Order matters: product-data first (shared data), listeners next, variant-picker LAST (it broadcasts) -->
     <script src="js/pdp.js" defer></script>
+    <script src="js/product-data.js" defer></script>
     <script src="js/gallery.js" defer></script>
     <script src="js/sticky-atc.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/variant-picker.js" defer></script>
   </head>
 
@@ -35,9 +37,23 @@
         <a href="#">Track Your Order</a>
         <a href="#">FAQ's</a>
       </nav>
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
-        <span aria-hidden="true">☰</span>
-      </button>
+      <div class="header-actions">
+        <!-- MINI CART (Day 9) -->
+        <div class="cart">
+          <button type="button" class="cart-toggle" aria-expanded="false" aria-controls="cart-dropdown">
+            Cart <span class="cart-count" data-cart-count hidden>0</span>
+          </button>
+          <div class="cart-dropdown" id="cart-dropdown" hidden>
+            <p class="cart-shipping" data-cart-shipping></p>
+            <div class="cart-progress"><span data-cart-progress></span></div>
+            <ul class="cart-items" data-cart-items></ul>
+            <p class="cart-total">Subtotal <strong data-cart-total>$0.00</strong></p>
+          </div>
+        </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
     </header>
     <nav id="mobile-nav" class="mobile-nav" hidden>
       <a href="#">Shop all</a>
@@ -100,6 +116,20 @@
             </fieldset>
 
             <p id="stock-msg" class="stock-msg" aria-live="polite"></p>
+
+            <!-- SUBSCRIBE & SAVE (Day 9) -->
+            <fieldset class="purchase-options">
+              <legend class="visually-hidden">Purchase options</legend>
+              <label class="po">
+                <input type="radio" name="purchase" value="once" checked />
+                <span>One-time purchase</span> <strong data-price-once></strong>
+              </label>
+              <label class="po">
+                <input type="radio" name="purchase" value="subscribe" />
+                <span>Subscribe &amp; save 15%<small>Delivered every 30 days. Skip or cancel anytime.</small></span>
+                <strong data-price-sub></strong>
+              </label>
+            </fieldset>
 
             <div class="buy-row">
               <div class="qty" data-qty>
